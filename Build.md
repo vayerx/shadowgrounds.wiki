@@ -1,5 +1,4 @@
-Building
-========
+# Building
 
 Only 64-bit Linux version is being developed/supported by now, however Shadowgrounds are supposed to be working on Windows/Linux/Mac. Any assistance is welcomed.
 
@@ -15,8 +14,7 @@ External dependencies:
 PhysX SDK isn't supported yet.
 
 
-Easy way
---------
+## Easy way
 
 Checkouting and building is simple (Linux):
 
@@ -31,8 +29,7 @@ Location of data-files (`data*.fbz`, `data/`, `survivor/`) can be specified by {
 Shadowgrounds live-ebuilds for Gentoo Linux are available at [vayerx overlay](http://github.com/vayerx/vayerx-gentoo/) as `games-action/shadowgrounds`.
 
 
-Hard way
---------
+## Hard way
 
 Alternative (original) make-only build:
 
@@ -58,5 +55,22 @@ Alternative (original) make-only build:
     # The build system is parallel build safe, add -j<n> if you like
     make
 
+Make-only build won't be supported in favour of CMake.
 
-Make-only build won't be supported in favor of Cmake.
+## Run-time data
+
+You can specify data location at run-time: `shadowgrounds --data=/usr/share/games/shadowgrounds`. You can also change the default path at compile-time: `cmake -DSHADOWGROUNDS_DATA_PATH=/usr/share/games/shadowgrounds ...` or via CMAKE_DATA_PATH -- it is a prefix of data directory: **/usr/share/games/**shadowgrounds .
+
+Similarly for Survivor.
+
+## Build issues
+
+### SDLmain
+
+SDLmain library (part of SDL) may be supplied as an stand-alone package. CMake will fail like this:
+
+    The following variables are used in this project, but they are set to NOTFOUND.
+    Please set them or make sure they are set and tested correctly in the CMake files:
+    SDLMAIN_LIBRARY
+
+Gentoo Linux supplies SDLmain as a part of `media-libs/libsdl`. On Fedora you'll have to install `SDL-static.x86_64`.
